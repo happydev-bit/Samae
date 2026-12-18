@@ -77,8 +77,12 @@ final class AppModel: ObservableObject {
         return L("Pick any folder under On My iPhone")
     }
 
-    func bootstrap() async {
+       func bootstrap() async {
         guard cards.isEmpty else { return }
+        // Eigene MobileGestalt-Datei aus UserDefaults wiederherstellen
+        if let stored = UserDefaults.standard.url(forKey: "Samae.customMobileGestaltURL") {
+            customMobileGestaltURL = stored
+        }
         Hotd0g.installLogger()
         SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
         SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
