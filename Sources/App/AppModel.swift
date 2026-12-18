@@ -136,12 +136,23 @@ final class AppModel: ObservableObject {
             carrierError = nil
             SamaeLog.shared.append("[access] carrier folder: \(carrierPath ?? "?")")
             SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
-        } catch {
+          } catch {
             needsCarrier = true
             carrierError = L("The carrier folder could not be saved: ") + error.localizedDescription
             SamaeLog.shared.append("[access] carrier failed: \(error.localizedDescription)")
         }
     }
+
+    /// Liest die vom Nutzer ausgewählte MobileGestalt-Datei.
+    /// Gibt nil zurück, wenn keine Datei gesetzt oder nicht lesbar ist.
+    func loadCustomMobileGestalt() -> Data? {
+        guard let url = customMobileGestaltURL else { return nil }
+        guard url.startAccessingSecurityScopedResource() else { return nil }
+        defer { url.stopAccessingSecurityScopedResource() }
+        return try? Data(contentsOf: url)
+    }
+
+    /// Grants a few representative paths and reports each stage.
 
     /// Grants a few representative paths and reports each stage. Runs off the
     /// main thread because the shim blocks on XPC replies.
