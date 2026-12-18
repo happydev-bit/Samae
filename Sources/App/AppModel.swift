@@ -41,8 +41,8 @@ final class AppModel: ObservableObject {
     @Published var needsCarrier = false
     @Published var carrierPath: String?
     @Published var accessTestResult: String?
-    @Published var carrierError: String?
-        /// Eigene MobileGestalt-Datei, die der Nutzer unter Settings ausgewählt hat.
+        @Published var carrierError: String?
+    /// Eigene MobileGestalt-Datei, die der Nutzer unter Settings ausgewählt hat.
     @Published var customMobileGestaltURL: URL? {
         didSet {
             if let url = customMobileGestaltURL {
