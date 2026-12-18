@@ -23,6 +23,7 @@ struct SettingsView: View {
     @State private var bgPick: PhotosPickerItem?
     @State private var showRestart = false
     @State private var showCarrierPicker = false
+    @State private var showingMGPicker = false
     @State private var checkingUpdate = false
     @State private var upToDate = false
 
