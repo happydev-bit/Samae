@@ -118,11 +118,48 @@ struct SettingsView: View {
                 }
             } header: {
                 Label(L("Access"), systemImage: "lock.open")
-            } footer: {
+                      } footer: {
                 if !model.accessReady {
                     Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
                         .font(.footnote)
                 }
+            }
+            .themedCard()
+
+            Section {
+                HStack {
+                    Text(L("MobileGestalt-Datei"))
+                    Spacer()
+                    if let url = model.customMobileGestaltURL {
+                        Text(url.lastPathComponent)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    } else {
+                        Text(L("Nicht gesetzt"))
+                            .foregroundStyle(.secondary)
+                    }
+                    Button(L("Auswählen…")) {
+                        showingMGPicker = true
+                    }
+                }
+                .sheet(isPresented: $showingMGPicker) {
+                    MobileGestaltPicker(isPresented: $showingMGPicker) { url in
+                        model.customMobileGestaltURL = url
+                    }
+                }
+
+                if let data = model.loadCustomMobileGestalt() {
+                    Text(String(format: L("Erkendt (%.1f KB)"), Double(data.count) / 1024.0))
+                        .foregroundStyle(.green)
+                        .font(.caption)
+                } else if model.customMobileGestaltURL != nil {
+                    Text(L("Datei nicht lesbar"))
+                        .foregroundStyle(.red)
+                        .font(.caption)
+                }
+            } header: {
+                Label(L("MobileGestalt"), systemImage: "chip.fill")
             }
             .themedCard()
 
